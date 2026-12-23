@@ -5,6 +5,10 @@ import { getConfig } from '@edx/frontend-platform';
 
 import messages from './messages';
 
+export const getBrandFaviconUrl = () => (
+  `${getConfig().LMS_BASE_URL}/static/indigo/images/favicon.ico`
+);
+
 const Head = () => {
   const intl = useIntl();
   return (
@@ -12,7 +16,7 @@ const Head = () => {
       <title>
         {intl.formatMessage(messages['course-authoring.page.title'], { siteName: getConfig().SITE_NAME })}
       </title>
-      <link rel="shortcut icon" href={getConfig().FAVICON_URL} type="image/x-icon" />
+      <link rel="shortcut icon" href={getBrandFaviconUrl()} type="image/x-icon" />
     </Helmet>
   );
 };
